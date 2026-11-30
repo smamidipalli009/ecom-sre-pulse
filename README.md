@@ -155,7 +155,21 @@ Enable chaos and 500 responses start appearing in the log stream immediately. Th
 
 ![Logs Chaos](docs/screenshots/loki-logs-chaos.png)
 
+**Query logs in Grafana Explore**
 
+Open `http://localhost:4000`, go to Explore, select Loki as the datasource, and run any of these LogQL queries:
+
+```logql
+# All logs for a service
+{service="payment"}
+{service="product-catalog"}
+{service="order-service"}
+
+# Only error logs across all services
+{level="ERROR"}
+
+# Filter to 500 errors for one service
+{service="payment"} |= "\"status\": 500"
 ```
 
 ## Tech Stack
